@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>GCU MPA – Government &amp; Policy | Course Schedule</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --brand: #1a3a5c;
+    --gold: #c8a84b;
+    --light: #f4f7fb;
+    --line: #ccd4df;
+    --ink: #1a1a1a;
+    --complete-bg: #eaf5ea;
+    --complete-fg: #1d7a2f;
+    --active-bg: #fff8e1;
+    --active-fg: #8a5e00;
+    --upcoming-bg: #f0f4fa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: #eef1f6;
+    padding: 24px 16px;
+  }
+
+  /* ===== Header ===== */
+  .header {
+    background: var(--brand);
+    color: #fff;
+    border-radius: 12px 12px 0 0;
+    padding: 24px 28px 18px;
+    max-width: 900px;
+    margin: 0 auto;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .univ { font-size: 13px; letter-spacing: 0.08em; opacity: 0.82; text-transform: uppercase; }
+  .degree { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .track { font-size: 16px; font-weight: 600; color: var(--gold); margin-top: 2px; }
+  .header-meta { text-align: right; font-size: 13px; opacity: 0.85; }
+  .header-meta strong { font-size: 15px; display: block; }
+
+  .progress-bar-wrap {
+    margin-top: 16px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 6px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 6px;
+    transition: width 0.4s;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .progress-label { font-size: 12px; opacity: 0.85; margin-top: 5px; }
+
+  /* ===== Table card ===== */
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    max-width: 900px;
+    margin: 0 auto 32px;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead tr {
+    background: var(--brand);
+    color: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  thead th {
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-align: left;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  thead th:last-child { border-right: none; }
+
+  tbody tr { border-bottom: 1px solid var(--line); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td {
+    padding: 11px 12px;
+    font-size: 13px;
+    vertical-align: middle;
+  }
+
+  tr.status-complete td { background: var(--complete-bg); }
+  tr.status-active   td { background: var(--active-bg); }
+  tr.status-upcoming td { background: var(--upcoming-bg); }
+
+  .course-code { font-weight: 700; white-space: nowrap; }
+  .course-name { font-size: 13px; line-height: 1.35; }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 2px 7px;
+    white-space: nowrap;
+  }
+  .badge-complete  { background: #c8eecb; color: var(--complete-fg); }
+  .badge-active    { background: #ffe9a0; color: var(--active-fg); }
+  .badge-scheduled { background: #dde8f7; color: #1a3a5c; }
+
+  .asana-link { color: var(--brand); font-weight: 700; text-decoration: none; }
+  .asana-link:hover { text-decoration: underline; }
+  .credits { text-align: center; font-weight: 600; }
+  .dates   { white-space: nowrap; font-size: 12px; color: #444; }
+
+  /* ===== Summary row ===== */
+  .summary {
+    max-width: 900px;
+    margin: 0 auto 24px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .stat-box {
+    flex: 1 1 140px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .stat-num  { font-size: 28px; font-weight: 800; color: var(--brand); }
+  .stat-lbl  { font-size: 12px; color: #666; margin-top: 2px; }
+
+  /* ===== Print ===== */
+  @media print {
+    @page { size: Letter portrait; margin: 0.5in; }
+    body { background: #fff; padding: 0; }
+    .header { border-radius: 6px 6px 0 0; padding: 16px 20px 12px; }
+    .card   { border-radius: 0 0 6px 6px; }
+    .summary { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="univ">Grand Canyon University</div>
+      <div class="degree">Master of Public Administration</div>
+      <div class="track">Government &amp; Policy</div>
+    </div>
+    <div class="header-meta">
+      <strong>36 Credit Hours</strong>
+      9 Courses · Online (OGCU)
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+  </div>
+  <div class="progress-label" id="progressLabel">Calculating progress…</div>
+</div>
+
+<div class="card">
+  <table id="scheduleTable">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Course</th>
+        <th>Description</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th style="text-align:center">Credits</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="scheduleBody"></tbody>
+  </table>
+</div>
+
+<div class="summary" id="summaryBoxes"></div>
+
+<script>
+const courses = [
+  { code:"ADM-624", name:"Public Governance",                                      start:"2026-07-16", end:"2026-09-09",  credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939374" },
+  { code:"ADM-530", name:"Public and Nonprofit Administration",                    start:"2026-09-10", end:"2026-11-04", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939376" },
+  { code:"HRM-635", name:"Acquiring, Developing, and Leveraging Human Capital",    start:"2026-11-05", end:"2027-01-06", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939378" },
+  { code:"ADM-560", name:"Influence, Power, and Politics in Public Administration", start:"2027-01-07", end:"2027-03-03", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939380" },
+  { code:"ADM-620", name:"Leading Public Organizations",                           start:"2027-03-04", end:"2027-04-28", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939382" },
+  { code:"ADM-626", name:"Public Budgeting and Financial Management",              start:"2027-04-29", end:"2027-06-23", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939384" },
+  { code:"ADM-634", name:"Policy Studies",                                         start:"2027-06-24", end:"2027-08-18", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939386" },
+  { code:"ADM-614", name:"Economics for Public Administrators",                    start:"2027-08-19", end:"2027-10-13", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939388" },
+  { code:"ADM-640", name:"Program Evaluation",                                     start:"2027-10-14", end:"2027-12-08", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939390" },
+];
+
+const fmt = iso => {
+  const [y, m, d] = iso.split("-");
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return `${months[+m-1]} ${+d}, ${y}`;
+};
+
+const today = new Date(); today.setHours(0,0,0,0);
+
+let completedCredits = 0, totalCredits = 0;
+let completedCount = 0, activeCount = 0, upcomingCount = 0;
+
+const tbody = document.getElementById("scheduleBody");
+
+courses.forEach((c, i) => {
+  const s = new Date(c.start + "T00:00:00");
+  const e = new Date(c.end   + "T00:00:00");
+  totalCredits += c.credits;
+
+  let status, rowClass, badgeClass, badgeText;
+  if (today > e)          { status="complete";  rowClass="status-complete";  badgeClass="badge-complete";  badgeText="Complete";  completedCredits += c.credits; completedCount++; }
+  else if (today >= s)    { status="active";    rowClass="status-active";    badgeClass="badge-active";    badgeText="In Progress"; activeCount++; }
+  else                    { status="upcoming";  rowClass="status-upcoming";  badgeClass="badge-scheduled"; badgeText="Scheduled"; upcomingCount++; }
+
+  const tr = document.createElement("tr");
+  tr.className = rowClass;
+  tr.innerHTML = `
+    <td>${i+1}</td>
+    <td class="course-code"><a href="${c.asana}" target="_blank" rel="noopener" class="asana-link">${c.code}</a></td>
+    <td class="course-name">${c.name}</td>
+    <td class="dates">${fmt(c.start)}</td>
+    <td class="dates">${fmt(c.end)}</td>
+    <td class="credits">${c.credits}</td>
+    <td><span class="badge ${badgeClass}">${badgeText}</span></td>
+  `;
+  tbody.appendChild(tr);
+});
+
+// Progress bar
+const pct = Math.round((completedCredits / totalCredits) * 100);
+document.getElementById("progressFill").style.width = pct + "%";
+document.getElementById("progressLabel").textContent =
+  `${completedCredits} of ${totalCredits} credits complete (${pct}%)`;
+
+// Summary boxes
+const boxes = [
+  { num: courses.length,    lbl: "Total Courses" },
+  { num: totalCredits,      lbl: "Total Credits" },
+  { num: completedCount,    lbl: "Completed" },
+  { num: activeCount,       lbl: "In Progress" },
+  { num: upcomingCount,     lbl: "Upcoming" },
+];
+const summaryEl = document.getElementById("summaryBoxes");
+boxes.forEach(b => {
+  const div = document.createElement("div");
+  div.className = "stat-box";
+  div.innerHTML = `<div class="stat-num">${b.num}</div><div class="stat-lbl">${b.lbl}</div>`;
+  summaryEl.appendChild(div);
+});
+</script>
+
+</body>
+</html>
