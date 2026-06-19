@@ -124,6 +124,8 @@
   .badge-active    { background: #ffe9a0; color: var(--active-fg); }
   .badge-scheduled { background: #dde8f7; color: #1a3a5c; }
 
+  .asana-link { color: var(--brand); font-weight: 700; text-decoration: none; }
+  .asana-link:hover { text-decoration: underline; }
   .credits { text-align: center; font-weight: 600; }
   .dates   { white-space: nowrap; font-size: 12px; color: #444; }
 
@@ -197,15 +199,15 @@
 
 <script>
 const courses = [
-  { code:"ADM-624", name:"Public Governance",                                     start:"2026-07-16", end:"2026-09-09",  credits:4 },
-  { code:"ADM-530", name:"Public and Nonprofit Administration",                   start:"2026-09-10", end:"2026-11-04", credits:4 },
-  { code:"HRM-635", name:"Acquiring, Developing, and Leveraging Human Capital",   start:"2026-11-05", end:"2027-01-06", credits:4 },
-  { code:"ADM-560", name:"Influence, Power, and Politics in Public Administration",start:"2027-01-07", end:"2027-03-03", credits:4 },
-  { code:"ADM-620", name:"Leading Public Organizations",                          start:"2027-03-04", end:"2027-04-28", credits:4 },
-  { code:"ADM-626", name:"Public Budgeting and Financial Management",             start:"2027-04-29", end:"2027-06-23", credits:4 },
-  { code:"ADM-634", name:"Policy Studies",                                        start:"2027-06-24", end:"2027-08-18", credits:4 },
-  { code:"ADM-614", name:"Economics for Public Administrators",                   start:"2027-08-19", end:"2027-10-13", credits:4 },
-  { code:"ADM-640", name:"Program Evaluation",                                    start:"2027-10-14", end:"2027-12-08", credits:4 },
+  { code:"ADM-624", name:"Public Governance",                                      start:"2026-07-16", end:"2026-09-09",  credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939374" },
+  { code:"ADM-530", name:"Public and Nonprofit Administration",                    start:"2026-09-10", end:"2026-11-04", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939376" },
+  { code:"HRM-635", name:"Acquiring, Developing, and Leveraging Human Capital",    start:"2026-11-05", end:"2027-01-06", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939378" },
+  { code:"ADM-560", name:"Influence, Power, and Politics in Public Administration", start:"2027-01-07", end:"2027-03-03", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939380" },
+  { code:"ADM-620", name:"Leading Public Organizations",                           start:"2027-03-04", end:"2027-04-28", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939382" },
+  { code:"ADM-626", name:"Public Budgeting and Financial Management",              start:"2027-04-29", end:"2027-06-23", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939384" },
+  { code:"ADM-634", name:"Policy Studies",                                         start:"2027-06-24", end:"2027-08-18", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939386" },
+  { code:"ADM-614", name:"Economics for Public Administrators",                    start:"2027-08-19", end:"2027-10-13", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939388" },
+  { code:"ADM-640", name:"Program Evaluation",                                     start:"2027-10-14", end:"2027-12-08", credits:4, asana:"https://app.asana.com/1/1199906308699621/project/1215476695768074/task/1215844587939390" },
 ];
 
 const fmt = iso => {
@@ -235,7 +237,7 @@ courses.forEach((c, i) => {
   tr.className = rowClass;
   tr.innerHTML = `
     <td>${i+1}</td>
-    <td class="course-code">${c.code}</td>
+    <td class="course-code"><a href="${c.asana}" target="_blank" rel="noopener" class="asana-link">${c.code}</a></td>
     <td class="course-name">${c.name}</td>
     <td class="dates">${fmt(c.start)}</td>
     <td class="dates">${fmt(c.end)}</td>
